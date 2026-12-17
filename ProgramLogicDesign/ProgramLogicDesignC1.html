@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Programming Logic and Design</title>
+        <meta name="description" content="This is a page that I created to practice the exercises from 
+            Joyce Farrel's book Programming Logic and Design">
+        <meta name="robots" content="index, follow">
+        <meta type="description" content="This is a page that I created to practice the exercises from 
+            Joyce Farrel's book Programming Logic and Design" />
+        <link rel="stylesheet" href="ProgramLogicDesign.css">
+        <link rel="icon" type="image/x-icon" href="">
+
+        <meta property="og:url" content="url goes here" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Programming Logic and Design" />
+        <meta property="og:description" content="This is a page that I created to practice the exercises from 
+            Joyce Farrel's book Programming Logic and Design" />
+        <meta property="og:image" content="url of image" />
+        <meta property="og:locale" content="en_US" />
+
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Test file">
+        <meta name="twitter:description" content="This is a page that I created to practice the exercises from 
+            Joyce Farrel's book Programming Logic and Design">
+        <meta name="twitter:image" content="url goes here">
+    </head>
+    <body>
+        <h1 id="top">Programming Logic and Design</h1>
+        <h2>by Joyce Farrell</h2>
+
+        <p>This is a page that I created to practice the exercises from chapter 1 of Joyce Farrel's book 
+            <i>"Programming Logic and Design"</i>.<br>
+            Click <a href="ProgramLogicDesign.html">here</a> to access the other chapters.
+        </p>
+        <h3>Chapter 1: An Overview of Computers and Programming</h3>
+        
+        <p>
+            <b>Programming exercises:</b>
+        </p>
+        <hr>
+
+        <p>
+            #3: Multiply a number by 10:
+        </p>
+            <form id="form3">
+                <label for="numberInput3">Enter a number:</label>
+                <input type="number" id="numberInput3" required>
+                <button type="button" onclick="multiply3()">Multiply by 10</button>
+            </form>
+        <p>Result: <span id="result3"></span></p>
+        <hr>
+
+        <p>
+            #4: Calculate the surface area of one side of the cube, surface area of the
+            cube, and its volume:
+        </p>
+            <form id="form4">
+                <label for="numberInput4">Enter a number:</label>
+                <input type="number" id="numberInput4" required>
+                <button type="button" onclick="multiply4()">Calculate</button>
+            </form>
+        <p>Results: <br>
+            Side of the cube: <span id="result4a"></span><br>
+            Surface area of one side of the cube: <span id="result4b"></span><br>
+            Surface area of the cube: <span id="result4c"></span><br>
+            Volume of the cube: <span id="result4d"></span>
+        </p>
+        <hr>
+
+        <p>
+            #5: Calculate hours worked in 5-day week and hours worked in a 252-day year:
+        </p>
+            <form id="form5">
+                <label for="numberInput5">Hours worked per day:</label>
+                <input type="number" id="numberInput5" required>
+                <button type="button" onclick="hoursWorked5()">Calculate</button>
+            </form>
+        <p>
+            Results: <br>
+            Hours worked per day : <span id="result5a"></span><br>
+            Hours worked in a 5-day week: <span id="result5b"></span><br>
+            Hours worked in a 252-day year: <span id="result5c"></span>
+        </p>
+        <hr>
+
+        <p>
+            #6: Calculate the sum and the difference between two numbers:
+        </p>
+            <form id="form6">
+                <label for="numberInput6">Enter one number in each field:</label>
+                <input type="number" id="numberInput6a" required>
+                <input type="number" id="numberInput6b" required>
+                <button type="button" onclick="sumDifference6()">Calculate</button>
+            </form>
+        <p>
+            <span id="result6a"></span><br>
+            <span id="result6b"></span>
+        </p>
+        <hr>
+
+        <p>
+            #7: Tell the current year and how old the user is:
+        </p>
+            <form id="form7">
+                <label for="numberInput7a">Enter the current year:</label>
+                <input type="number" id="numberInput7a" step="1" min="1900" pattern="\d+" required><br>
+                <label for="numberInput7b">Enter your birth year:</label>
+                <input type="number" id="numberInput7b" step="1" min="1900" pattern="\d+" required><br>
+                <button type="button" onclick="yearAge7()">Calculate</button>
+            </form>
+        <p>
+            <span id="result7"></span>
+        </p>
+        <hr>
+
+        <p>
+            #8: Calculate gross pay, taxes, and net pay:
+        </p>
+            <form id="form8">
+                <label for="numberInput8a">Enter hourly rate: $</label>
+                <input type="number" id="numberInput8a" required><br>
+                <label for="numberInput8b">Enter number of hours worked:</label>
+                <input type="number" id="numberInput8b" required><br>
+                <button type="button" onclick="payment8()">Calculate</button>
+            </form>
+        <p>
+            Hourly rate: $<span id="result8a"></span><br>
+            Gross pay: $<span id="result8b"></span><br>
+            Taxes: $<span id="result8c"></span><br>
+            Net pay: $<span id="result8d"></span>
+        </p>
+        <hr>
+
+        <p>
+            #9: Convert Brazilian Reais to US Dollars and Euros (11/12/2026 exchange rates):
+        </p>
+            <form id="form9">
+                <label for="numberInput9">Enter amount in Brazilian Reais: BR$</label>
+                <input type="number" id="numberInput9" required><br>
+                <button type="button" onclick="exchangeRate9()">Calculate</button>
+            </form>
+        <p>
+            Amount in US Dollars: US$<span id="result9a"></span><br>
+            Amount in Euros: €<span id="result9b"></span>
+        </p>
+        <hr>
+
+        <p>
+            #10: Convert a number into minutes and seconds:
+        </p>
+            <form id="form10">
+                <label for="numberInput10">Enter a number:</label>
+                <input type="number" id="numberInput10" required><br>
+                <button type="button" onclick="minutesSeconds10()">Calculate</button>
+            </form>
+        <p>
+            <span id="result10"></span>
+        </p>
+        <hr>
+        
+        <p>
+            <a href="#top">Go to page top</a>
+        </p>
+        <script src="ProgramLogicDesignC1.js"></script>
+    </body>
+</html>
