@@ -77,10 +77,9 @@ function payment8() {
 }
 
 function exchangeRate9() {
-    let userNumber9 = document.getElementById('numberInput9');
-    let userNumberInt9 = Number(userNumber9.value);
-    let dollar9 = userNumberInt9 * 5.78;
-    let euro9 = userNumberInt9 * 6.22;
+    let userNumberInt9 = Number(document.getElementById('numberInput9').value);
+    let dollar9 = userNumberInt9 / 5.78;
+    let euro9 = userNumberInt9 / 6.22;
     let resultDisplay9a = document.getElementById('result9a');
     resultDisplay9a.textContent = dollar9.toFixed(2);
     let resultDisplay9b = document.getElementById('result9b');
@@ -88,8 +87,7 @@ function exchangeRate9() {
 }
 
 function minutesSeconds10() {
-    let userNumber10 = document.getElementById('numberInput10');
-    let userNumberInt10 = Number(userNumber10.value);
+    let userNumberInt10 = Number(document.getElementById('numberInput10').value);
     let minutes10 = Math.floor(userNumberInt10 / 60);
     let seconds10 = userNumberInt10 % 60;
     let resultDisplay10 = document.getElementById('result10');
