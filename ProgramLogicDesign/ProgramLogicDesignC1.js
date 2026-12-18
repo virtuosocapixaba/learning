@@ -1,5 +1,4 @@
 const form3 = document.getElementById('form3');
-const result3 = document.getElementById('result3');
 
 form3.addEventListener('submit', function(event) {
     event.preventDefault();
@@ -9,25 +8,37 @@ form3.addEventListener('submit', function(event) {
 
     result3.replaceChildren();
     const resultDisplay3 = document.getElementById('result3');
-    resultDisplay3.textContent = `Result: ${resultNumber3.toFixed(2)}.`;
+    resultDisplay3.textContent = `Result: ${resultNumber3.toFixed(2)}.`;    
+})
+
+const form4 = document.getElementById('form4');
+
+form4.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const userNumberInt4 = Number(document.getElementById('numberInput4').value);
+    const sideArea4 = userNumberInt4 ** 2;
+    const cubeArea4 = sideArea4 * 6;
+    const cubeVolume4 = userNumberInt4 ** 3;
+
+    result4.replaceChildren();
+    const resultDisplay4 = document.getElementById('result4');
+    const lines4 = [
+        `Results:`,
+        `Side of the cube: ${userNumberInt4}`,
+        `Surface area of one side of the cube: ${sideArea4.toFixed(2)}`,
+        `Surface area of the cube: ${cubeArea4.toFixed(2)}`,
+        `Volume of the cube: ${cubeVolume4.toFixed(2)}`
+    ];
+
+    lines4.forEach(function(lineText) {
+        result4.appendChild(document.createTextNode(lineText));
+        result4.appendChild(document.createElement('br'));
+    });
 
 })
 
-function multiply4() {
-    let userNumber4 = document.getElementById('numberInput4');
-    let userNumberInt4 = Number(userNumber4.value);
-    let sideCubeDisplay4 = document.getElementById('result4a');
-    sideCubeDisplay4.textContent = userNumberInt4;
-    let sideArea4 = userNumberInt4 ** 2;
-    let sideAreaDisplay4 = document.getElementById('result4b');
-    sideAreaDisplay4.textContent = sideArea4;
-    let cubeArea4 = sideArea4 * 6;
-    let cubeAreaDisplay4 = document.getElementById('result4c');
-    cubeAreaDisplay4.textContent = cubeArea4;
-    let cubeVolume4 = userNumberInt4 ** 3;
-    let cubeVolumeDisplay4 = document.getElementById('result4d');
-    cubeVolumeDisplay4.textContent = cubeVolume4;                
-}
+
 
 function hoursWorked5() {
     let userNumber5 = document.getElementById('numberInput5');
