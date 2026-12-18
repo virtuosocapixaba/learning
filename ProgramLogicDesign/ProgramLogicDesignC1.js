@@ -1,4 +1,5 @@
 const form3 = document.getElementById('form3');
+const resultDisplay3 = document.getElementById('result3');
 
 form3.addEventListener('submit', function(event) {
     event.preventDefault();
@@ -6,12 +7,11 @@ form3.addEventListener('submit', function(event) {
     const userNumberInt3 = Number(document.getElementById('numberInput3').value);
     const resultNumber3 = userNumberInt3 * 10;
 
-    result3.replaceChildren();
-    const resultDisplay3 = document.getElementById('result3');
     resultDisplay3.textContent = `Result: ${resultNumber3.toFixed(2)}.`;    
 })
 
 const form4 = document.getElementById('form4');
+const resultDisplay4 = document.getElementById('result4');
 
 form4.addEventListener('submit', function(event) {
     event.preventDefault();
@@ -21,8 +21,7 @@ form4.addEventListener('submit', function(event) {
     const cubeArea4 = sideArea4 * 6;
     const cubeVolume4 = userNumberInt4 ** 3;
 
-    result4.replaceChildren();
-    const resultDisplay4 = document.getElementById('result4');
+    resultDisplay4.replaceChildren();
     const lines4 = [
         `Results:`,
         `Side of the cube: ${userNumberInt4}`,
@@ -39,6 +38,7 @@ form4.addEventListener('submit', function(event) {
 })
 
 const form5 = document.getElementById('form5');
+const resultDisplay5 = document.getElementById('result5');
 
 form5.addEventListener('submit', function(event) {
     event.preventDefault();
@@ -47,8 +47,7 @@ form5.addEventListener('submit', function(event) {
     const hoursWeek5 = userNumberInt5 * 5;
     const hoursYear5 = userNumberInt5 * 252;
 
-    result5.replaceChildren();
-    const resultDisplay5 = document.getElementById('result5');
+    resultDisplay5.replaceChildren();
     const lines5 = [
         `Results:`,
         `Hours worked per day: ${userNumberInt5} hours.`,
@@ -64,6 +63,7 @@ form5.addEventListener('submit', function(event) {
 })
 
 const form6 = document.getElementById('form6');
+const resultDisplay6 = document.getElementById('result6');
 
 form6.addEventListener('submit', function(event) {
     event.preventDefault();
@@ -73,8 +73,7 @@ form6.addEventListener('submit', function(event) {
     const sum6 = userNumberInt6a + userNumberInt6b;
     const difference6 = userNumberInt6a - userNumberInt6b;
     
-    result6.replaceChildren();
-    const resultDisplay6 = document.getElementById('result6');
+    resultDisplay6.replaceChildren();
     const lines6 = [
         `The sum between ${userNumberInt6a} and ${userNumberInt6b} is ${sum6}.`,
         `The difference between ${userNumberInt6a} and ${userNumberInt6b} is ${difference6.toFixed(2)}.`,               
@@ -87,28 +86,25 @@ form6.addEventListener('submit', function(event) {
 
 })
 
-function sumDifference6() {
-    let userNumber6a = document.getElementById('numberInput6a');
-    let userNumberInt6a = Number(userNumber6a.value);
-    let userNumber6b = document.getElementById('numberInput6b');
-    let userNumberInt6b = Number(userNumber6b.value);
-    let sum6 = userNumberInt6a + userNumberInt6b;
-    let sumDisplay6 = document.getElementById('result6a');
-    sumDisplay6.textContent = `The sum between ${userNumberInt6a} and ${userNumberInt6b} is ${sum6}`;
-    let difference6 = userNumberInt6a - userNumberInt6b;
-    let differenceDisplay6 = document.getElementById('result6b');
-    differenceDisplay6.textContent = `The difference between ${userNumberInt6a} and ${userNumberInt6b} is ${difference6}`;
-}
+const form7 = document.getElementById('form7');
+const resultDisplay7 = document.getElementById('result7');
 
-function yearAge7() {
-    let userNumber7a = document.getElementById('numberInput7a');
-    let userNumberInt7a = Number(userNumber7a.value);
-    let userNumber7b = document.getElementById('numberInput7b');
-    let userNumberInt7b = Number(userNumber7b.value);
-    let difference7 = userNumberInt7a - userNumberInt7b;
-    let differenceDisplay7 = document.getElementById('result7');
-    differenceDisplay7.textContent = `We are in ${userNumberInt7a} and you are ${difference7} years old.`;
-}
+form7.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const userNumberInt7a = Number(document.getElementById('numberInput7a').value);
+    const userNumberInt7b = Number(document.getElementById('numberInput7b').value);
+    if (userNumberInt7b > userNumberInt7a) {
+        resultDisplay7.textContent = 'Birth year cannot be greater than the current year.';
+        return;
+    }
+    const difference7 = userNumberInt7a - userNumberInt7b;
+    
+    resultDisplay7.textContent = `The current year is ${userNumberInt7a} and you are ${difference7} years old.`;  
+
+})
+
+
 
 function payment8() {
     let userNumber8a = document.getElementById('numberInput8a');
