@@ -27,8 +27,12 @@ form {
     text-align: center;
     color:#003399;
     }
+input {
+    margin-bottom:5px;
+}
 button {
     color:#003399;
+    margin-bottom:5px;
     }
 
 .result {
