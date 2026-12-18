@@ -1,10 +1,17 @@
-function multiply3() {
-    let userNumber3 = document.getElementById('numberInput3');
-    let userNumberInt3 = Number(userNumber3.value);
-    let resultNumber3 = userNumberInt3 * 10;
-    let resultDisplay3 = document.getElementById('result3');
-    resultDisplay3.textContent = resultNumber3;
-}
+const form3 = document.getElementById('form3');
+const result3 = document.getElementById('result3');
+
+form3.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const userNumberInt3 = Number(document.getElementById('numberInput3').value);
+    const resultNumber3 = userNumberInt3 * 10;
+
+    result3.replaceChildren();
+    const resultDisplay3 = document.getElementById('result3');
+    resultDisplay3.textContent = `Result: ${resultNumber3.toFixed(2)}.`;
+
+})
 
 function multiply4() {
     let userNumber4 = document.getElementById('numberInput4');
