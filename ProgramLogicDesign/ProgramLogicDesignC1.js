@@ -38,7 +38,30 @@ form4.addEventListener('submit', function(event) {
 
 })
 
+const form5 = document.getElementById('form5');
 
+form5.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const userNumberInt5 = Number(document.getElementById('numberInput5').value);
+    const hoursWeek5 = userNumberInt5 * 5;
+    const hoursYear5 = userNumberInt5 * 252;
+
+    result5.replaceChildren();
+    const resultDisplay5 = document.getElementById('result5');
+    const lines5 = [
+        `Results:`,
+        `Hours worked per day: ${userNumberInt5} hours.`,
+        `Hours worked in a 5-day week: ${hoursWeek5} hours.`,
+        `Hours worked in a 252-day year: ${hoursYear5} hours`,        
+    ];
+
+    lines5.forEach(function(lineText) {
+        result5.appendChild(document.createTextNode(lineText));
+        result5.appendChild(document.createElement('br'));
+    });
+
+})
 
 function hoursWorked5() {
     let userNumber5 = document.getElementById('numberInput5');
