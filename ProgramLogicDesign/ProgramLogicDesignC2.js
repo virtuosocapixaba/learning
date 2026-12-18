@@ -1,8 +1,8 @@
 // this is Google's suggestion for improvement, original code in C2a file
-const form1 = document.getElementById('form1');
-const billResult = document.getElementById('billResult');
+const form4 = document.getElementById('form4');
+const billResult4 = document.getElementById('billResult4');
 
-form1.addEventListener('submit', function(event) {
+form4.addEventListener('submit', function(event) {
     event.preventDefault(); // 1. Stop the browser from reloading the page
 
     // 2. Run bill logic (only runs if all 'required' fields are valid!)
@@ -19,12 +19,12 @@ form1.addEventListener('submit', function(event) {
     const total = dayCost + nightCost + messagesCost + taxes;
 
     // 1. Clear any previous bill before generating a new one
-    billResult.replaceChildren();
+    billResult4.replaceChildren();
 
     // 2. Create a bold title element for the company name
     const title = document.createElement('h4');
     title.textContent = companyName;
-    billResult.appendChild(title);
+    billResult4.appendChild(title);
 
     // 3. List the remaining lines in an array
     const lines = [
@@ -38,8 +38,8 @@ form1.addEventListener('submit', function(event) {
 
     // 4. Loop through the array and append each line followed by a <br>
     lines.forEach(function(lineText) {
-        billResult.appendChild(document.createTextNode(lineText));
-        billResult.appendChild(document.createElement('br'));
+        billResult4.appendChild(document.createTextNode(lineText));
+        billResult4.appendChild(document.createElement('br'));
     });
 });
 
