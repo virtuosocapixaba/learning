@@ -63,18 +63,29 @@ form5.addEventListener('submit', function(event) {
 
 })
 
-function hoursWorked5() {
-    let userNumber5 = document.getElementById('numberInput5');
-    let userNumberInt5 = Number(userNumber5.value);
-    let hoursDayDisplay5 = document.getElementById('result5a');
-    hoursDayDisplay5.textContent = userNumberInt5;
-    let hoursWeek5 = userNumberInt5 * 5;
-    let hoursWeekDisplay5 = document.getElementById('result5b');
-    hoursWeekDisplay5.textContent = hoursWeek5;
-    let hoursYear5 = userNumberInt5 * 252;
-    let hoursYearDisplay5 = document.getElementById('result5c');
-    hoursYearDisplay5.textContent = hoursYear5;
-}
+const form6 = document.getElementById('form6');
+
+form6.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const userNumberInt6a = Number(document.getElementById('numberInput6a').value);
+    const userNumberInt6b = Number(document.getElementById('numberInput6b').value);
+    const sum6 = userNumberInt6a + userNumberInt6b;
+    const difference6 = userNumberInt6a - userNumberInt6b;
+    
+    result6.replaceChildren();
+    const resultDisplay6 = document.getElementById('result6');
+    const lines6 = [
+        `The sum between ${userNumberInt6a} and ${userNumberInt6b} is ${sum6}.`,
+        `The difference between ${userNumberInt6a} and ${userNumberInt6b} is ${difference6.toFixed(2)}.`,               
+    ];
+
+    lines6.forEach(function(lineText) {
+        result6.appendChild(document.createTextNode(lineText));
+        result6.appendChild(document.createElement('br'));
+    });
+
+})
 
 function sumDifference6() {
     let userNumber6a = document.getElementById('numberInput6a');
