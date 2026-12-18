@@ -104,6 +104,53 @@ form7.addEventListener('submit', function(event) {
 
 })
 
+document.getElementById('form7b').addEventListener('submit', function(event) {
+      event.preventDefault(); 
+
+      const input = document.getElementById('birthdate').value;
+      const resultElement = document.getElementById('result7b');
+
+      if (!input) return;
+
+      // Split "YYYY-MM-DD" to avoid UTC timezone offset issues
+      const [birthYear, birthMonth, birthDay] = input.split('-').map(Number);
+
+      const today = new Date();
+      let currentYear = today.getFullYear();
+      let currentMonth = today.getMonth() + 1; // Months are 0-indexed
+      let currentDay = today.getDate();
+
+      // Check if the birthdate is in the future
+      if (
+        birthYear > currentYear ||
+        (birthYear === currentYear && birthMonth > currentMonth) ||
+        (birthYear === currentYear && birthMonth === currentMonth && birthDay > currentDay)
+      ) {
+        resultElement.textContent = "Please select a birthdate in the past.";
+        return;
+      }
+
+      // Borrow days from the previous month if currentDay < birthDay
+      if (currentDay < birthDay) {
+        currentMonth -= 1;
+        // Day 0 of the current month gives the last day of the previous month
+        const daysInPrevMonth = new Date(currentYear, currentMonth, 0).getDate();
+        currentDay += daysInPrevMonth;
+      }
+
+      // Borrow months from the current year if currentMonth < birthMonth
+      if (currentMonth < birthMonth) {
+        currentYear -= 1;
+        currentMonth += 12;
+      }
+
+      const years = currentYear - birthYear;
+      const months = currentMonth - birthMonth;
+      const days = currentDay - birthDay;
+
+      resultElement.textContent = `You are ${years} years, ${months} months, and ${days} days old.`;
+    });
+
 
 
 function payment8() {
