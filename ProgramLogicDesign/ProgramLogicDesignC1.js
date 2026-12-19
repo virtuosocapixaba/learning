@@ -178,7 +178,28 @@ form8.addEventListener('submit', function(event) {
 
 })
 
+const form9 = document.getElementById('form9');
+const resultDisplay9 = document.getElementById('result9');
 
+form9.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const userNumberInt9 = Number(document.getElementById('numberInput9').value);
+    const dollar9 = userNumberInt9 / 5.78;
+    const euro9 = userNumberInt9 / 6.22;
+
+    resultDisplay9.replaceChildren();
+    const lines9 = [
+        `Amount in US Dollars: US$${dollar9.toFixed(2)}`,
+        `Amount in Euros: €${euro9.toFixed(2)}`,
+    ];
+
+    lines9.forEach(function(lineText) {
+        resultDisplay9.appendChild(document.createTextNode(lineText));
+        resultDisplay9.appendChild(document.createElement('br'));
+    });
+
+})
 
 function exchangeRate9() {
     let userNumberInt9 = Number(document.getElementById('numberInput9').value);
