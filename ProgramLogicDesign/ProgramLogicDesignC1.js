@@ -201,20 +201,16 @@ form9.addEventListener('submit', function(event) {
 
 })
 
-function exchangeRate9() {
-    let userNumberInt9 = Number(document.getElementById('numberInput9').value);
-    let dollar9 = userNumberInt9 / 5.78;
-    let euro9 = userNumberInt9 / 6.22;
-    let resultDisplay9a = document.getElementById('result9a');
-    resultDisplay9a.textContent = dollar9.toFixed(2);
-    let resultDisplay9b = document.getElementById('result9b');
-    resultDisplay9b.textContent = euro9.toFixed(2);
-}
+const form10 = document.getElementById('form10');
+const resultDisplay10 = document.getElementById('result10');
 
-function minutesSeconds10() {
-    let userNumberInt10 = Number(document.getElementById('numberInput10').value);
-    let minutes10 = Math.floor(userNumberInt10 / 60);
-    let seconds10 = userNumberInt10 % 60;
-    let resultDisplay10 = document.getElementById('result10');
-    resultDisplay10.textContent = `${userNumberInt10} equals to ${minutes10} minutes and ${seconds10} seconds.`;
-}
+form10.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const userNumberInt10 = Number(document.getElementById('numberInput10').value);
+    const minutes10 = Math.floor(userNumberInt10 / 60);
+    const seconds10 = userNumberInt10 % 60;
+
+    resultDisplay10.textContent = `${userNumberInt10} equals to ${minutes10} minutes and ${seconds10} seconds.`;    
+})
+
