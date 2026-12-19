@@ -1,25 +1,78 @@
-body {
-    background-color:#e6e6e6;
-    color:#404040;
-    }
-h1 {
-    background-color: #cccccc;
-    color:#262626;
-    text-align: center;
-    }
-h2 {
-    background-color: #d9d9d9;
-    color:#262626;
-    text-align: center;
-    }
-h3 {
-    background-color: #d9d9d9;
-    color:#262626;
-    text-align: center;
-    }
-h4 {
-    text-align: center;
+/* base file created by Googlee Gemini */
+
+/* =========================================
+   1. UNIVERSAL RESPONSIVE DEFAULTS
+   ========================================= */
+
+/* Makes padding and borders stay inside element widths */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
-p {
-    text-align: center;
-    }
+
+/* Prevents accidental sideways scrolling on mobile */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+/* Makes images and videos shrink smoothly on small screens */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Centers your content and stops it from stretching too wide on huge monitors */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1rem; /* Adds breathing room on mobile edges */
+}
+
+/* =========================================
+   2. BASE STYLES (Mobile Portrait: < 576px)
+   Covers iPhones & Android phones held vertically
+   ========================================= */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 column stacked */
+  gap: 1rem;
+}
+
+/* =========================================
+   3. BREAKPOINTS (Mobile-First)
+   ========================================= */
+
+/* Large Phones & Phones in Landscape (576px and up) */
+@media (min-width: 576px) {
+  .container {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Tablets in Portrait (iPads, Android Tablets: 768px and up) */
+@media (min-width: 768px) {
+  .grid-layout {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns side-by-side */
+    gap: 1.5rem;
+  }
+}
+
+/* Tablets in Landscape & Laptops (992px and up) */
+@media (min-width: 992px) {
+  .grid-layout {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns side-by-side */
+  }
+}
+
+/* Desktop Monitors & Large Screens (1200px and up) */
+@media (min-width: 1200px) {
+  .grid-layout {
+    gap: 2rem;
+  }
+}
