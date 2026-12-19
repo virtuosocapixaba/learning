@@ -7,7 +7,7 @@ form3.addEventListener('submit', function(event) {
     const userNumberInt3 = Number(document.getElementById('numberInput3').value);
     const resultNumber3 = userNumberInt3 * 10;
 
-    resultDisplay3.textContent = `Result: ${resultNumber3.toFixed(2)}.`;    
+    resultDisplay3.textContent = `Result: ${resultNumber3.toFixed(2)}`;    
 })
 
 const form4 = document.getElementById('form4');
@@ -31,8 +31,8 @@ form4.addEventListener('submit', function(event) {
     ];
 
     lines4.forEach(function(lineText) {
-        result4.appendChild(document.createTextNode(lineText));
-        result4.appendChild(document.createElement('br'));
+        resultDisplay4.appendChild(document.createTextNode(lineText));
+        resultDisplay4.appendChild(document.createElement('br'));
     });
 
 })
@@ -50,14 +50,14 @@ form5.addEventListener('submit', function(event) {
     resultDisplay5.replaceChildren();
     const lines5 = [
         `Results:`,
-        `Hours worked per day: ${userNumberInt5} hours.`,
-        `Hours worked in a 5-day week: ${hoursWeek5} hours.`,
+        `Hours worked per day: ${userNumberInt5} hours`,
+        `Hours worked in a 5-day week: ${hoursWeek5} hours`,
         `Hours worked in a 252-day year: ${hoursYear5} hours`,        
     ];
 
     lines5.forEach(function(lineText) {
-        result5.appendChild(document.createTextNode(lineText));
-        result5.appendChild(document.createElement('br'));
+        resultDisplay5.appendChild(document.createTextNode(lineText));
+        resultDisplay5.appendChild(document.createElement('br'));
     });
 
 })
@@ -75,13 +75,13 @@ form6.addEventListener('submit', function(event) {
     
     resultDisplay6.replaceChildren();
     const lines6 = [
-        `The sum between ${userNumberInt6a} and ${userNumberInt6b} is ${sum6}.`,
+        `The sum between ${userNumberInt6a} and ${userNumberInt6b} is ${sum6.toFixed(2)}.`,
         `The difference between ${userNumberInt6a} and ${userNumberInt6b} is ${difference6.toFixed(2)}.`,               
     ];
 
     lines6.forEach(function(lineText) {
-        result6.appendChild(document.createTextNode(lineText));
-        result6.appendChild(document.createElement('br'));
+        resultDisplay6.appendChild(document.createTextNode(lineText));
+        resultDisplay6.appendChild(document.createElement('br'));
     });
 
 })
@@ -151,25 +151,34 @@ document.getElementById('form7b').addEventListener('submit', function(event) {
       resultElement.textContent = `You are ${years} years, ${months} months, and ${days} days old.`;
     });
 
+const form8 = document.getElementById('form8');
+const resultDisplay8 = document.getElementById('result8');
+
+form8.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const userNumberInt8a = Number(document.getElementById('numberInput8a').value);
+    const userNumberInt8b = Number(document.getElementById('numberInput8b').value);
+    const grossPay8 = userNumberInt8a * userNumberInt8b;
+    const taxes8 = grossPay8 * 0.1;
+    const netPay8 = grossPay8 - taxes8;
+
+    resultDisplay8.replaceChildren();
+    const lines8 = [
+        `Hourly rate: R$${userNumberInt8a}`,
+        `Gross pay: R$${grossPay8.toFixed(2)}`,
+        `Taxes: R$${taxes8.toFixed(2)}`,
+        `Net pay:: R$${netPay8.toFixed(2)}`,
+    ];
+
+    lines8.forEach(function(lineText) {
+        resultDisplay8.appendChild(document.createTextNode(lineText));
+        resultDisplay8.appendChild(document.createElement('br'));
+    });
+
+})
 
 
-function payment8() {
-    let userNumber8a = document.getElementById('numberInput8a');
-    let userNumberInt8a = Number(userNumber8a.value);
-    let userNumber8b = document.getElementById('numberInput8b');
-    let userNumberInt8b = Number(userNumber8b.value);
-    let grossPay8 = userNumberInt8a * userNumberInt8b;
-    let taxes8 = grossPay8 * 0.1;
-    let netPay8 = grossPay8 - taxes8;
-    let resultDisplay8a = document.getElementById('result8a');
-    resultDisplay8a.textContent = userNumberInt8a;
-    let resultDisplay8b = document.getElementById('result8b');
-    resultDisplay8b.textContent = grossPay8.toFixed(2);
-    let resultDisplay8c = document.getElementById('result8c');
-    resultDisplay8c.textContent = taxes8.toFixed(2);
-    let resultDisplay8d = document.getElementById('result8d');
-    resultDisplay8d.textContent = netPay8.toFixed(2);
-}
 
 function exchangeRate9() {
     let userNumberInt9 = Number(document.getElementById('numberInput9').value);
