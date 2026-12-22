@@ -1,6 +1,13 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     background-color:#e6e6e6;
     color:#404040;
+    max-width: 100%;
+    margin:0;
+    padding: 0;
     }
 h1 {
     background-color: #cccccc;
