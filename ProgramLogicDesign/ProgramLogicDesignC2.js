@@ -1,16 +1,16 @@
 // this is Google's suggestion for improvement, original code in C2a file
 const form4 = document.getElementById('form4');
-const billResult4 = document.getElementById('billResult4');
+const resultDisplay4 = document.getElementById('result4');
 
 form4.addEventListener('submit', function(event) {
     event.preventDefault(); // 1. Stop the browser from reloading the page
 
     // 2. Run bill logic (only runs if all 'required' fields are valid!)
     const companyName = "Ring Phone Company";
-    const userName = document.getElementById('textInput1').value;
-    const dayMinutes = Number(document.getElementById('numberInput1a').value);
-    const nightMinutes = Number(document.getElementById('numberInput1b').value);
-    const messages = Number(document.getElementById('numberInput1c').value);
+    const userName = document.getElementById('textInput4').value;
+    const dayMinutes = Number(document.getElementById('numberInput4a').value);
+    const nightMinutes = Number(document.getElementById('numberInput4b').value);
+    const messages = Number(document.getElementById('numberInput4c').value);
 
     const dayCost = dayMinutes * 2;
     const nightCost = nightMinutes * 1.5;
@@ -19,12 +19,12 @@ form4.addEventListener('submit', function(event) {
     const total = dayCost + nightCost + messagesCost + taxes;
 
     // 1. Clear any previous bill before generating a new one
-    billResult4.replaceChildren();
+    resultDisplay4.replaceChildren();
 
     // 2. Create a bold title element for the company name
     const title = document.createElement('h4');
     title.textContent = companyName;
-    billResult4.appendChild(title);
+    resultDisplay4.appendChild(title);
 
     // 3. List the remaining lines in an array
     const lines = [
@@ -38,8 +38,49 @@ form4.addEventListener('submit', function(event) {
 
     // 4. Loop through the array and append each line followed by a <br>
     lines.forEach(function(lineText) {
-        billResult4.appendChild(document.createTextNode(lineText));
-        billResult4.appendChild(document.createElement('br'));
+        resultDisplay4.appendChild(document.createTextNode(lineText));
+        resultDisplay4.appendChild(document.createElement('br'));
     });
 });
 
+// my own code from now on
+
+const form5 = document.getElementById('form5');
+const resultDisplay5 = document.getElementById('result5');
+
+form5.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const companyName = "Hometown Bank";
+    const userName = document.getElementById('textInput5').value;
+    const balance = Number(document.getElementById('numberInput5a').value);
+    const overdraft = Number(document.getElementById('numberInput5b').value);
+
+    const baseFee = balance * 0.01;
+    const overdraftFee = overdraft * 5;
+    const totalFee = baseFee + overdraftFee;
+
+    resultDisplay5.replaceChildren();
+
+    const title = document.createElement('h4');
+    title.textContent = companyName;
+    resultDisplay5.appendChild(title);
+
+    const lines = [
+        `Customer: ${userName}`,
+        `Account balance: R$${balance}`,
+        `Number of overdrafts: ${overdraft}`,
+        `Base fee: R$${baseFee.toFixed(2)}`,
+        `Overdraft fee: R$${overdraftFee.toFixed(2)}`,
+        `Total fees: R$${totalFee.toFixed(2)}`
+    ];
+
+    lines.forEach(function(lineText) {
+        resultDisplay5.appendChild(document.createTextNode(lineText));
+        resultDisplay5.appendChild(document.createElement('br'));
+    });
+
+    const thankYou = document.createElement('i');
+    thankYou.textContent = "Thank you for being our client!";
+    resultDisplay5.appendChild(thankYou);
+});
