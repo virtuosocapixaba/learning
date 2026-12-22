@@ -134,3 +134,19 @@ form7.addEventListener('submit', function(event) {
     });
 });
 
+const form8 = document.getElementById('form8');
+const resultDisplay8 = document.getElementById('result8');
+
+form8.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const workHours = Number(document.getElementById('numberInput8a').value);
+    const materialCost = Number(document.getElementById('numberInput8b').value);
+
+    const workHoursFee = workHours * 30;
+    const materialCostFee = materialCost * 1.2;
+    const totalFee = workHoursFee + materialCostFee;
+
+    resultDisplay8.textContent = `Total cost: R$${totalFee.toFixed(2)}.`;    
+});
+
