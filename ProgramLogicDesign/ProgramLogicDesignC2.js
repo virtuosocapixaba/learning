@@ -80,7 +80,7 @@ form5.addEventListener('submit', function(event) {
         resultDisplay5.appendChild(document.createElement('br'));
     });
 
-    const thankYou = document.createElement('i');
+    const thankYou = document.createElement('h4');
     thankYou.textContent = "Thank you for being our client!";
     resultDisplay5.appendChild(thankYou);
 });
