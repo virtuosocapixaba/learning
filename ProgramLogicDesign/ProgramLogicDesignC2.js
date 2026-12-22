@@ -84,3 +84,18 @@ form5.addEventListener('submit', function(event) {
     thankYou.textContent = "Thank you for being our client!";
     resultDisplay5.appendChild(thankYou);
 });
+
+const form6 = document.getElementById('form6');
+const resultDisplay6 = document.getElementById('result6');
+
+form6.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const weight = Number(document.getElementById('numberInput6a').value);
+    const height = Number(document.getElementById('numberInput6b').value);
+
+    const bmi = weight / (height ** 2);
+
+    resultDisplay6.textContent = `Your BMI is ${bmi.toFixed(2)}.`;    
+});
+
