@@ -99,3 +99,38 @@ form6.addEventListener('submit', function(event) {
     resultDisplay6.textContent = `Your BMI is ${bmi.toFixed(2)}.`;    
 });
 
+const form7 = document.getElementById('form7');
+const resultDisplay7 = document.getElementById('result7');
+
+form7.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const companyName = "Hazel's Housecleaning Service";
+    const userName = document.getElementById('textInput7').value;
+    const bathRoom = Number(document.getElementById('numberInput7a').value);
+    const otherRoom = Number(document.getElementById('numberInput7b').value);
+
+    const baseFee = 40;
+    const bathRoomFee = bathRoom * 15;
+    const otherRoomFee = otherRoom * 10;
+    const totalFee = baseFee + bathRoomFee + otherRoomFee;
+
+    resultDisplay7.replaceChildren();
+
+    const title = document.createElement('h4');
+    title.textContent = companyName;
+    resultDisplay7.appendChild(title);
+
+    const lines = [
+        `Customer: ${userName}`,
+        `Number of bathrooms: ${bathRoom}`,
+        `Number of other rooms: ${otherRoom}`,
+        `Total charge: R$${totalFee.toFixed(2)}`
+    ];
+
+    lines.forEach(function(lineText) {
+        resultDisplay7.appendChild(document.createTextNode(lineText));
+        resultDisplay7.appendChild(document.createElement('br'));
+    });
+});
+
