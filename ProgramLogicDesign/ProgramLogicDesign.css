@@ -5,52 +5,141 @@
 body {
     background-color:#cce6ff;
     color:#003399;
-    max-width: 100%;
-    margin:0;
-    padding: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0 1rem;
     }
+header,
+main,
+footer {
+    max-width: 1200px;
+    margin-inline: auto;
+}
 header p {
     padding: 0 5px;
 }
 h1 {
     background-color: #99ccff;
-    color:#000099;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    padding: 0.75rem;
     text-align: center;
     }
-h2 {
-    background-color: #b2d9ff;
-    color:#000099;
-    text-align: center;
-    }
+h2,
 h3 {
     background-color: #b2d9ff;
-    color:#000099;
-    text-align: center;
-    }
-h4 {
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    padding: 0.5rem;
     text-align: center;
 }
 p {
     text-align: center;
     }
+    .exercises-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.exercise {
+    border-bottom: 1px solid #99ccff;
+    padding-bottom: 1.25rem;
+}
+
 form {
     text-align: center;
-    color:#003399;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
     }
-input {
-    margin-bottom:5px;
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 0.35rem;
+}
+input,
+button {
+    font-size: 1rem; /* Prevents iOS auto-zoom when tapping inputs */
+    padding: 0.4rem 0.75rem;
+    width: 100%;
+    max-width: 18rem;
 }
 button {
-    color:#003399;
-    margin-bottom:5px;
-    }
+    background-color: #ffffff;
+    border: 1px solid #003399;
+    border-radius: 4px;
+    color: #003399;
+    cursor: pointer;
+    font-weight: 600;
+}
 
+button:hover {
+    background-color: #e6f2ff;
+}
+
+/* Fluid result box: never overflows on mobile or 200%+ zoom */
 .result {
-    width: 400px;
+    width: 100%;
+    max-width: 26rem;
+    min-height: 2.75rem;
     background-color: #ffffff;
     border: 2px solid #000099;
     border-radius: 6px;
-    margin-inline: auto;
-    padding: 10px;
+    margin: 0.75rem auto 0;
+    padding: 0.625rem;
     text-align: center;
+    overflow-wrap: break-word; /* Prevents long outputs from breaking layout */
+}
+
+/* 2. Small Tablets / Large Phones (min-width: 576px) */
+@media (min-width: 576px) {
+    body {
+        padding: 0 1.5rem;
+    }
+
+    input {
+        width: auto;
+        min-width: 10rem;
+    }
+
+    button {
+        width: auto;
+    }
+}
+
+/* 3. Tablets (min-width: 768px) */
+@media (min-width: 768px) {
+    .input-group {
+        flex-direction: row;
+        justify-content: center;
+        width: auto;
+    }
+
+    .exercise {
+        background-color: #e6f2ff;
+        border: 1px solid #99ccff;
+        border-radius: 8px;
+        padding: 1.25rem;
+    }
+}
+
+/* 4. Small Desktops / Laptops (min-width: 992px) */
+@media (min-width: 992px) {
+    .exercises-grid {
+        gap: 1.5rem;
+    }
+}
+
+/* 5. Large Desktops (min-width: 1200px) */
+@media (min-width: 1200px) {
+    body {
+        padding: 0 2rem;
+    }
+
+    .exercises-grid {
+        gap: 2rem;
+    }
 }
