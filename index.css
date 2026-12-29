@@ -36,12 +36,12 @@ h3 {
 p {
     text-align: center;
     }
-.exercises-grid {
+.section-grid {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
 }
-.exercise {
+.section-row {
     border-bottom: 1px solid #4d4d4d;
     padding-bottom: 1.25rem;
 }
@@ -55,7 +55,7 @@ p {
 
 /* 3. Tablets (min-width: 768px) */
 @media (min-width: 768px) {
-    .exercise {
+    .section-row {
         background-color: #f2f2f2;
         border: 1px solid #4d4d4d;
         border-radius: 8px;
@@ -65,7 +65,7 @@ p {
 
 /* 4. Small Desktops / Laptops (min-width: 992px) */
 @media (min-width: 992px) {
-    .exercises-grid {
+    .section-grid {
         gap: 1.5rem;
     }
 }
@@ -76,7 +76,7 @@ p {
         padding: 0 2rem;
     }
 
-    .exercises-grid {
+    .section-grid {
         gap: 2rem;
     }
 }
