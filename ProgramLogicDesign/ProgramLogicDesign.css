@@ -36,7 +36,7 @@ h3 {
 p {
     text-align: center;
     }
-    .exercises-grid {
+.exercises-grid {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;

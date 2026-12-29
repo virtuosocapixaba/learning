@@ -5,28 +5,78 @@
 body {
     background-color:#e6e6e6;
     color:#404040;
-    max-width: 100%;
-    margin:0;
-    padding: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0 1rem;
     }
+    header,
+main,
+footer {
+    max-width: 1200px;
+    margin-inline: auto;
+}
+header p {
+    padding: 0 5px;
+}
 h1 {
     background-color: #cccccc;
-    color:#262626;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    padding: 0.75rem;
     text-align: center;
     }
-h2 {
-    background-color: #d9d9d9;
-    color:#262626;
-    text-align: center;
-    }
+h2,
 h3 {
     background-color: #d9d9d9;
-    color:#262626;
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    padding: 0.5rem;
     text-align: center;
     }
-h4 {
-    text-align: center;
-}
 p {
     text-align: center;
     }
+.exercises-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.exercise {
+    border-bottom: 1px solid #4d4d4d;
+    padding-bottom: 1.25rem;
+}
+
+/* 2. Small Tablets / Large Phones (min-width: 576px) */
+@media (min-width: 576px) {
+    body {
+        padding: 0 1.5rem;
+    }
+}
+
+/* 3. Tablets (min-width: 768px) */
+@media (min-width: 768px) {
+    .exercise {
+        background-color: #f2f2f2;
+        border: 1px solid #4d4d4d;
+        border-radius: 8px;
+        padding: 1.25rem;
+    }
+}
+
+/* 4. Small Desktops / Laptops (min-width: 992px) */
+@media (min-width: 992px) {
+    .exercises-grid {
+        gap: 1.5rem;
+    }
+}
+
+/* 5. Large Desktops (min-width: 1200px) */
+@media (min-width: 1200px) {
+    body {
+        padding: 0 2rem;
+    }
+
+    .exercises-grid {
+        gap: 2rem;
+    }
+}
