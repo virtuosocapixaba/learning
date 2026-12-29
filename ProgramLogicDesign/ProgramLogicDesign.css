@@ -41,7 +41,8 @@ p {
     flex-direction: column;
     gap: 1.25rem;
 }
-.exercise {
+.exercise,
+.chapter-links {
     border-bottom: 1px solid #99ccff;
     padding-bottom: 1.25rem;
 }
@@ -118,7 +119,8 @@ button:hover {
         width: auto;
     }
 
-    .exercise {
+    .exercise,
+    .chapter-links {
         background-color: #e6f2ff;
         border: 1px solid #99ccff;
         border-radius: 8px;
