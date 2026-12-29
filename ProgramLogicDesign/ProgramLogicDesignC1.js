@@ -168,7 +168,7 @@ form8.addEventListener('submit', function(event) {
         `Hourly rate: R$${userNumberInt8a}`,
         `Gross pay: R$${grossPay8.toFixed(2)}`,
         `Taxes: R$${taxes8.toFixed(2)}`,
-        `Net pay:: R$${netPay8.toFixed(2)}`,
+        `Net pay: R$${netPay8.toFixed(2)}`,
     ];
 
     lines8.forEach(function(lineText) {
