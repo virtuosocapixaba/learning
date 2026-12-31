@@ -2,9 +2,30 @@
     box-sizing: border-box;
 }
 
+:root {
+    --bg: #cce6ff;
+    --text: #003399;
+    --h1bg: #99ccff;
+    --h23bg: #b2d9ff;
+    --chapLink: #99ccff;
+    --butBg: #ffffff;
+    --butAc: #e6f2ff;
+}
+/* Applied to <html> before page paints */
+html.dark {
+    color-scheme: dark;
+    --bg: #003399;
+    --text: #cce6ff;
+    --h1bg: #2450a8;
+    --h23bg: #496db6;
+    --chapLink: #002266;
+    --butBg: #000000;
+    --butAc: #002b80;
+}
+
 body {
-    background-color:#cce6ff;
-    color:#003399;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: system-ui, -apple-system, sans-serif;
     font-size: 1rem;
     line-height: 1.5;
@@ -17,18 +38,31 @@ footer {
     max-width: 1200px;
     margin-inline: auto;
 }
+/* header {
+    align-items: center;
+} */
 header p {
     padding: 0 5px;
 }
+#theme-toggle {
+    display: block;
+    margin-left: auto;
+    width: auto;
+    background-color: var(--bg);
+    color: var(--text);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
 h1 {
-    background-color: #99ccff;
+    background-color: var(--h1bg);
     font-size: clamp(1.5rem, 4vw, 2.25rem);
     padding: 0.75rem;
     text-align: center;
     }
 h2,
 h3 {
-    background-color: #b2d9ff;
+    background-color: var(--h23bg);
     font-size: clamp(1.15rem, 2.5vw, 1.5rem);
     padding: 0.5rem;
     text-align: center;
@@ -46,7 +80,7 @@ p {
 }
 .exercise,
 .chapter-links {
-    border-bottom: 1px solid #99ccff;
+    border-bottom: 1px solid var(--chapLink);
     padding-bottom: 1.25rem;
 }
 
@@ -71,21 +105,21 @@ button {
     width: 100%;
 }
 button {
-    background-color: #ffffff;
-    border: 1px solid #003399;
+    background-color: var(--butBg);
+    border: 1px solid var(--text);
     border-radius: 4px;
-    color: #003399;
+    color: var(--text);
     cursor: pointer;
     font-weight: 600;
     max-width: 18rem;
     touch-action: manipulation;
 }
 button:focus-visible {
-    background-color: #e6f2ff;
-    outline: 2px solid #003399;
+    background-color: var(--butAc);
+    outline: 2px solid var(--text);
 }
 button:active {
-    background-color: #e6f2ff;
+    background-color: var(--butAc);
 }
 .input-large {
     max-width: 20rem;
@@ -102,8 +136,8 @@ button:active {
     width: 100%;
     max-width: 26rem;
     min-height: 2.75rem;
-    background-color: #ffffff;
-    border: 2px solid #000099;
+    background-color: var(--butBg);
+    border: 2px solid var(--text);
     border-radius: 6px;
     margin: 0.75rem auto 0;
     padding: 0.625rem;
@@ -114,7 +148,7 @@ button:active {
 /* Only apply hover on devices that actually support hovering */
 @media (hover: hover) {
   button:hover {
-    background-color: #e6f2ff;
+    background-color: var(--butAc);
   }
 }
 
@@ -143,8 +177,8 @@ button:active {
 
     .exercise,
     .chapter-links {
-        background-color: #e6f2ff;
-        border: 1px solid #99ccff;
+        background-color: var(--butAc);
+        border: 1px solid var(--chapLink);
         border-radius: 8px;
         padding: 1.25rem;
     }
