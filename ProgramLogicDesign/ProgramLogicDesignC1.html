@@ -21,9 +21,21 @@
         <meta name="twitter:description" content="This is a page that I created to practice the exercises from 
             Joyce Farrel's book Programming Logic and Design">
         <meta name="twitter:image" content="url goes here">
+
+        <!-- 1. Anti-flash script: runs synchronously before page renders -->
+        <script>
+            (function() {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+            })();
+        </script>
     </head>
     <body>
         <header>
+            <button id="theme-toggle" aria-label="Toggle dark mode">🌙 Dark</button>
             <h1 id="top">Programming Logic and Design</h1>
             <h2>by Joyce Farrell</h2>
 
@@ -160,6 +172,7 @@
             <p><a href="#top">Go to page top</a></p>
         </footer>
 
+        <script src="darkMode.js"></script>
         <script src="ProgramLogicDesignC1.js"></script>
     </body>
 </html>
