@@ -29,7 +29,7 @@
 
             <p>This is a page that I created to practice the exercises from chapter 1 of Joyce Farrel's book 
                 <i>"Programming Logic and Design"</i>.<br>
-                Click <a href="ProgramLogicDesign.html">here</a> to access the other chapters.
+                View <a href="ProgramLogicDesign.html">other chapters from the book.</a>
             </p>
         </header>
         
@@ -44,11 +44,11 @@
                     <form id="form3">
                         <div class="input-group">
                             <label for="numberInput3">Enter a number:</label>
-                            <input type="number" id="numberInput3" step="0.01" required>
+                            <input type="number" id="numberInput3" step="0.01" class="input-medium" required>
                         </div>
                         <button type="submit">Multiply by 10</button>
                     </form>
-                <div id="result3" class="result"></div>
+                <div id="result3" class="result" aria-live="polite"></div>
             </section>
 
             <section class="exercise">
@@ -56,11 +56,11 @@
                     <form id="form4">
                         <div class="input-group">
                             <label for="numberInput4">Enter a number:</label>
-                            <input type="number" id="numberInput4" min="0" step="0.01" required>
+                            <input type="number" id="numberInput4" min="0" step="0.01" class="input-medium" required>
                         </div>
                         <button type="submit">Calculate</button>
                     </form>
-                <div id="result4" class="result"></div>
+                <div id="result4" class="result" aria-live="polite"></div>
             </section>
 
             <section class="exercise">
@@ -68,22 +68,22 @@
                     <form id="form5">
                         <div class="input-group">
                             <label for="numberInput5">Hours worked per day:</label>
-                            <input type="number" id="numberInput5" min="0" max="24" step="1" required>
+                            <input type="number" id="numberInput5" min="0" max="24" step="1" class="input-small" required>
                         </div>
                         <button type="submit">Calculate</button>
                     </form>
-                <div id="result5" class="result"></div>
+                <div id="result5" class="result" aria-live="polite"></div>
             </section>
 
             <section class="exercise">
                 <h4>#6: Calculate the sum and the difference between two numbers:</h4>
                     <form id="form6">
                         <label for="numberInput6">Enter one number in each field:</label>
-                        <input type="number" id="numberInput6a" step="0.01" required>
-                        <input type="number" id="numberInput6b" step="0.01" required>
+                        <input type="number" id="numberInput6a" step="0.01" class="input-medium" required>
+                        <input type="number" id="numberInput6b" step="0.01" class="input-medium" required>
                         <button type="submit" step="0.01">Calculate</button>
                     </form>
-                <div id="result6" class="result"></div>
+                <div id="result6" class="result" aria-live="polite"></div>
             </section>
 
             <section class="exercise">
@@ -91,15 +91,15 @@
                     <form id="form7">
                         <div class="input-group">
                             <label for="numberInput7a">Enter the current year:</label>
-                            <input type="number" id="numberInput7a" step="1" min="1900" required>
+                            <input type="number" id="numberInput7a" step="1" min="1900" max="2100" class="input-small" required>
                         </div>
                         <div class="input-group">
                             <label for="numberInput7b">Enter your birth year:</label>
-                            <input type="number" id="numberInput7b" step="1" min="1900" required>
+                            <input type="number" id="numberInput7b" step="1" min="1900" max="2100" class="input-small" required>
                         </div>
                         <button type="submit">Calculate age</button>
                     </form>
-                <div id="result7" class="result"></div>
+                <div id="result7" class="result" aria-live="polite"></div>
             </section>
 
             <section class="exercise">
@@ -111,7 +111,7 @@
                         </div>
                         <button type="submit">Calculate Age</button>
                     </form>
-                <div id="result7b" class="result"></div>
+                <div id="result7b" class="result" aria-live="polite"></div>
             </section>
 
             <section class="exercise">
@@ -119,15 +119,15 @@
                     <form id="form8">
                         <div class="input-group">
                             <label for="numberInput8a">Enter hourly rate: R$</label>
-                            <input type="number" id="numberInput8a" min="0" step="0.01" required>
+                            <input type="number" id="numberInput8a" min="0" step="0.01" class="input-medium" required>
                         </div>
                         <div class="input-group">
                             <label for="numberInput8b">Enter number of hours worked:</label>
-                            <input type="number" id="numberInput8b" min="0" step="1" required>
+                            <input type="number" id="numberInput8b" min="0" step="1" class="input-medium" required>
                         </div>
                         <button type="submit">Calculate</button>
                     </form>
-                <div id="result8" class="result"></div>
+                <div id="result8" class="result" aria-live="polite"></div>
             </section>
 
             <section class="exercise">
@@ -135,11 +135,11 @@
                     <form id="form9">
                         <div class="input-group">
                             <label for="numberInput9">Enter amount in Brazilian Reais: BR$</label>
-                            <input type="number" min="0" step="0.01" id="numberInput9" required>
+                            <input type="number" min="0" step="0.01" id="numberInput9" class="input-medium" required>
                         </div>
                         <button type="submit">Convert</button>
                     </form>
-                <div id="result9" class="result"></div>
+                <div id="result9" class="result" aria-live="polite"></div>
             </section>
             
             <section class="exercise">
@@ -147,11 +147,11 @@
                     <form id="form10">
                         <div class="input-group">
                             <label for="numberInput10">Enter a number:</label>
-                            <input type="number" id="numberInput10" min="0" step="1" required>
+                            <input type="number" id="numberInput10" min="0" step="1" class="input-medium" required>
                         </div>
                         <button type="submit">Calculate</button>
                     </form>
-                <div id="result10" class="result"></div>
+                <div id="result10" class="result" aria-live="polite"></div>
             </section>
         </div>
         </main>
