@@ -17,13 +17,13 @@
 /* Applied to <html> before page paints */
 html.dark {
     color-scheme: dark;
-    --bg: #003399;
+    --bg: #002b80;
     --text: #cce6ff;
-    --h1bg: #2450a8;
-    --h23bg: #496db6;
+    --h1bg: #001133;
+    --h23bg: #001a4d;
     --chapLink: #002266;
     --butBg: #000000;
-    --butAc: #002b80;
+    --butAc: #002266;
     --aLink: #ccffff;
     --aVis: #99ffff;
     --aHov: #ff3333;
@@ -44,9 +44,6 @@ footer {
     max-width: 1200px;
     margin-inline: auto;
 }
-/* header {
-    align-items: center;
-} */
 header p {
     padding: 0 5px;
 }
