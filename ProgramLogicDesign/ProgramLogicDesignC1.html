@@ -25,11 +25,16 @@
         <!-- 1. Anti-flash script: runs synchronously before page renders -->
         <script>
             (function() {
-            const saved = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (saved === 'dark' || (!saved && prefersDark)) {
-                document.documentElement.classList.add('dark');
-            }
+                let saved = null;
+                try {
+                    saved = localStorage.getItem('theme');
+                } catch (e) {
+                    // Storage is blocked; fall back to OS preference
+                }
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || (!saved && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
             })();
         </script>
     </head>
@@ -172,7 +177,7 @@
             <p><a href="#top">Go to page top</a></p>
         </footer>
 
-        <script src="darkMode.js"></script>
-        <script src="ProgramLogicDesignC1.js"></script>
+        <script src="darkMode.js" defer></script>
+        <script src="ProgramLogicDesignC1.js" defer></script>
     </body>
 </html>
