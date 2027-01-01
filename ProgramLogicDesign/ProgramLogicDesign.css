@@ -10,6 +10,9 @@
     --chapLink: #99ccff;
     --butBg: #ffffff;
     --butAc: #e6f2ff;
+    --aLink: #0000EE;
+    --aVis: #551A8B;
+    --aHov: #cc0000;
 }
 /* Applied to <html> before page paints */
 html.dark {
@@ -21,6 +24,9 @@ html.dark {
     --chapLink: #002266;
     --butBg: #000000;
     --butAc: #002b80;
+    --aLink: #ccffff;
+    --aVis: #99ffff;
+    --aHov: #ff3333;
 }
 
 body {
@@ -69,6 +75,16 @@ h3 {
 }
 h4 {
     text-align: center;
+}
+a:link {
+    color: var(--aLink);
+}
+a:visited {
+    color: var(--aVis);
+}
+a:hover,
+a:active {
+    color: var(--aHov);
 }
 p {
     text-align: center;
